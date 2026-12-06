@@ -57,6 +57,9 @@ header {
 
 .site-name {
   margin: 0;
+  font-family: var(--font-heading);
+  font-weight: normal;
+  font-synthesis: none;
   color: var(--secondary-2);
   font-size: 2rem;
   line-height: 1.2;
@@ -83,8 +86,111 @@ p {
   margin: 0;
 }
 
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--secondary-2);
+  outline-offset: 3px;
+}
+
+/* Notebook page */
+.notebook-page {
+  position: relative;
+  min-height: min(70vh, 640px);
+  padding: 2rem 1.5rem 2rem 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--secondary-2) 20%, transparent);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--secondary-2) 10%, transparent),
+    0 8px 24px color-mix(in srgb, var(--secondary-2) 8%, transparent);
+}
+
+/* Binding edge down the left side */
+.notebook-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1rem;
+  border-left: 1px solid color-mix(in srgb, var(--secondary-2) 30%, transparent);
+}
+
+/* Contents list */
+.contents {
+  margin-top: 2.5rem;
+}
+
+.contents h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li + li {
+  border-top: 1px dashed color-mix(in srgb, var(--secondary-2) 25%, transparent);
+}
+
+.contents a {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  text-decoration: none;
+}
+
+.contents a:hover .contents-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contents-number {
+  flex: none;
+  min-width: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Chapter pages */
+.chapter-label {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chapter-title {
+  margin: 1rem 0 2rem;
+  font-size: 2.25rem;
+  line-height: 1.25;
+}
+
+.back-link {
+  display: inline-block;
+  text-underline-offset: 0.2em;
+}
+
 @media (min-width: 768px) {
   body {
     font-size: 1.25rem;
+  }
+
+  .notebook-page {
+    padding: 3rem 3rem 3rem 3.5rem;
+  }
+
+  .notebook-page::before {
+    left: 1.5rem;
+  }
+
+  .chapter-title {
+    font-size: 2.75rem;
   }
 }

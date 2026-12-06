@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { chapters, pageUrl, type Chapter } from '../data/chapters';
+
+export function getStaticPaths() {
+  return chapters.map((chapter) => ({
+    params: { chapter: chapter.slug },
+    props: { chapter },
+  }));
+}
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+---
+
+<Base title={`${chapter.title} · Ariba Anjum`}>
+  <p class="chapter-label">Chapter {chapter.number}</p>
+  <h1 class="chapter-title">{chapter.title}</h1>
+  <a class="back-link" href={pageUrl()}>← Back to contents</a>
+</Base>
