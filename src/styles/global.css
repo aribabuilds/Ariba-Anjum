@@ -1,3 +1,13 @@
+:root {
+  --primary:     #E8DDCF; /* Warm Beige */
+  --secondary-1: #7A1F2D; /* Maroon */
+  --secondary-2: #5B3F2F; /* Wood Brown */
+  --accent:      #556B2F; /* Olive Green */
+
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
 *,
 *::before,
 *::after {
@@ -14,11 +24,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  color: #1a1a1a;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--primary);
+  color: var(--secondary-2);
+  font-family: var(--font-body);
+  font-weight: 400;
   font-size: 1.125rem;
   line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 300;
 }
 
 main {
