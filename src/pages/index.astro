@@ -18,7 +18,8 @@ const contentsUrl = pageUrl('contents');
   </head>
   <body>
     <main class="cover">
-    <svg class="layer layer-desktop" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <div class="art">
+    <svg class="layer layer-desktop" viewBox="0 0 1440 810" preserveAspectRatio="none" aria-hidden="true">
 <defs>
 <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .36  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
 <filter id="blotch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .91  0 0 0 0 .87  0 0 0 0 .81  0 0 0 .5 -.12"/><feComposite in2="SourceGraphic" operator="in"/></filter>
@@ -48,6 +49,7 @@ const contentsUrl = pageUrl('contents');
       <path d="M69.8 146.1 L77.9 147.5 L86.3 151.3 L94.1 147.3 L102.3 149.1 L110.2 145.7 L118.6 151.8 L126.1 142.3 L134.8 151.8 L142.4 143.7 L150.4 143.2 L159.0 150.1 L166.7 144.3 L174.7 142.7 L182.9 144.6 L190.8 141.3 L198.7 138.9 L206.9 140.3 L214.7 136.6 L223.0 139.8 L231.2 141.0 L239.1 138.5 L247.2 139.0 L255.3 138.6 L263.3 137.7 L271.0 131.6 L279.3 135.4 L287.7 139.2 L295.4 133.9 L303.7 136.2 L311.4 130.3 L319.6 133.3 L328.0 137.3 L335.9 134.2 L344.0 135.0 L352.0 133.8 L360.0 132.1 L368.1 132.1 L376.1 133.1 L383.9 136.4 L392.0 136.8 L400.2 136.1 L408.2 137.7 L416.5 135.0 L424.6 135.4 L432.9 133.0 L440.2 142.2 L448.9 135.4 L456.5 141.0 L464.2 145.5 L473.0 138.2 L480.8 141.8 L488.3 148.8 L497.0 142.0 L504.9 144.4 L513.1 143.5 L520.9 146.7 L529.0 146.6 L537.3 144.7 L545.0 149.2 L553.6 143.2 L560.9 152.5 L569.4 147.9 L577.8 144.9 L585.5 150.0 L593.5 150.9 L601.3 154.0 L609.9 149.0 L617.5 154.7 L625.8 152.6 L633.6 156.1 L642.1 150.8 L649.6 158.2 L658.2 152.3 L666.3 152.8 L673.9 158.4 L681.9 160.0 L690.0 160.0 L690.0 820.0 L70.0 820.0 Z" fill="#fff" filter="url(#m-blotch)" opacity=".6"/>
       <path d="M69.8 146.1 L77.9 147.5 L86.3 151.3 L94.1 147.3 L102.3 149.1 L110.2 145.7 L118.6 151.8 L126.1 142.3 L134.8 151.8 L142.4 143.7 L150.4 143.2 L159.0 150.1 L166.7 144.3 L174.7 142.7 L182.9 144.6 L190.8 141.3 L198.7 138.9 L206.9 140.3 L214.7 136.6 L223.0 139.8 L231.2 141.0 L239.1 138.5 L247.2 139.0 L255.3 138.6 L263.3 137.7 L271.0 131.6 L279.3 135.4 L287.7 139.2 L295.4 133.9 L303.7 136.2 L311.4 130.3 L319.6 133.3 L328.0 137.3 L335.9 134.2 L344.0 135.0 L352.0 133.8 L360.0 132.1 L368.1 132.1 L376.1 133.1 L383.9 136.4 L392.0 136.8 L400.2 136.1 L408.2 137.7 L416.5 135.0 L424.6 135.4 L432.9 133.0 L440.2 142.2 L448.9 135.4 L456.5 141.0 L464.2 145.5 L473.0 138.2 L480.8 141.8 L488.3 148.8 L497.0 142.0 L504.9 144.4 L513.1 143.5 L520.9 146.7 L529.0 146.6 L537.3 144.7 L545.0 149.2 L553.6 143.2 L560.9 152.5 L569.4 147.9 L577.8 144.9 L585.5 150.0 L593.5 150.9 L601.3 154.0 L609.9 149.0 L617.5 154.7 L625.8 152.6 L633.6 156.1 L642.1 150.8 L649.6 158.2 L658.2 152.3 L666.3 152.8 L673.9 158.4 L681.9 160.0 L690.0 160.0 L690.0 820.0 L70.0 820.0 Z" fill="#000" filter="url(#m-paper)" opacity=".5"/>
     </svg>
+    </div>
     <div class="text">
       <svg class="panel-edge" viewBox="0 630 810 110" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -88,25 +90,45 @@ const contentsUrl = pageUrl('contents');
 </style>
 
 <style>
+  /* The cover always fills the window exactly: no scrolling */
   .cover {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 560px;
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background: var(--beige);
-    container-type: inline-size;
+    container-type: size;
+    /* 1u = 1% of a 16:9 stage that fits the window (equals 1cqw at 16:9) */
+    --u: min(1cqw, calc(16 / 9 * 1cqh));
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    container-type: size;
   }
   .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
   .orn { position: absolute; pointer-events: none; }
 
-  /* Ornament positions, rotations and sizes from the reference */
-  .crown-1 { left: 6cqw; top: -.8cqw; width: 19cqw; transform: scaleX(-1); }
-  .crown-2 { left: 24.6cqw; top: -.8cqw; width: 19cqw; }
-  .bloom { left: 3cqw; top: 17cqw; width: 36cqw; transform: rotate(-64deg); }
-  .crown-3 { left: 6cqw; bottom: -1.2cqw; width: 19cqw; transform: scale(-1, -1); }
-  .crown-4 { left: 24.6cqw; bottom: -1.2cqw; width: 19cqw; transform: scaleY(-1); }
-  .corner { right: -2cqw; bottom: -2.5cqw; width: 15cqw; transform: rotate(-28deg); }
+  /* Ornament positions, rotations and sizes from the reference
+     (cqw across, cqh down; identical to the reference at 16:9) */
+  .crown { width: min(19cqw, calc(19 * 16 / 9 * 1cqh)); }
+  .crown-1 { left: calc(25.1cqw - min(19cqw, calc(19 * 16 / 9 * 1cqh))); top: calc(-.8 * 16 / 9 * 1cqh); transform: scaleX(-1); }
+  .crown-2 { left: 24.6cqw; top: calc(-.8 * 16 / 9 * 1cqh); }
+  .bloom {
+    left: 21cqw;
+    top: 52.1cqh;
+    width: min(36cqw, calc(36 * 16 / 9 * 1cqh));
+    transform: translate(-50%, -50%) rotate(-64deg);
+  }
+  .crown-3 { left: calc(25.1cqw - min(19cqw, calc(19 * 16 / 9 * 1cqh))); bottom: calc(-1.2 * 16 / 9 * 1cqh); transform: scale(-1, -1); }
+  .crown-4 { left: 24.6cqw; bottom: calc(-1.2 * 16 / 9 * 1cqh); transform: scaleY(-1); }
+  .corner {
+    right: -2cqw;
+    bottom: calc(-2.5 * 16 / 9 * 1cqh);
+    width: min(15cqw, calc(15 * 16 / 9 * 1cqh));
+    transform: rotate(-28deg);
+  }
 
   .text {
     position: absolute;
@@ -128,7 +150,7 @@ const contentsUrl = pageUrl('contents');
     font-synthesis: none;
     /* Reference used 11.5cqw / .9 for Great Vibes; Armelie's wider swashes
        crossed the torn edge and the description at that size. */
-    font-size: 9cqw;
+    font-size: calc(9 * var(--u));
     line-height: 1.2;
     padding-bottom: .4em; /* room for the descender swashes of "Anjum" */
     color: var(--beige);
@@ -137,25 +159,25 @@ const contentsUrl = pageUrl('contents');
   }
   .name:hover, .name:focus-visible { transform: translateY(-3px); }
   .desc {
-    margin: 2.2cqw 0 0;
+    margin: calc(2.2 * var(--u)) 0 0;
     font-family: Jost, sans-serif;
     font-style: italic;
-    font-size: 1.25cqw;
+    font-size: calc(1.25 * var(--u));
     line-height: 1.65;
-    max-width: 38cqw;
+    max-width: min(38cqw, calc(38 * var(--u)));
   }
   .pill {
-    margin-top: 2.6cqw;
+    margin-top: calc(2.6 * var(--u));
     display: inline-flex;
     align-items: center;
-    gap: .9cqw;
-    padding: .75cqw 1.6cqw;
+    gap: calc(.9 * var(--u));
+    padding: calc(.75 * var(--u)) calc(1.6 * var(--u));
     border: 1.5px solid var(--beige);
     border-radius: 999px;
     color: var(--beige);
     text-decoration: none;
     font-family: Jost, sans-serif;
-    font-size: 1.05cqw;
+    font-size: calc(1.05 * var(--u));
     letter-spacing: .08em;
     text-transform: uppercase;
     transition: background .25s ease, color .25s ease;
@@ -171,14 +193,18 @@ const contentsUrl = pageUrl('contents');
     .name:hover { transform: none; }
   }
 
-  /* Mobile: collage band on top, maroon panel below with a torn top edge */
-  @media (max-width: 759.98px) {
+  /* Portrait screens (phones, upright tablets): collage band on top, maroon panel below with a torn
+     top edge. The band takes whatever height the panel leaves, so it fits. */
+  @media (orientation: portrait) {
     .cover {
-      aspect-ratio: auto;
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+    }
+    .art {
+      position: relative;
+      inset: auto;
+      flex: 1 1 0;
+      min-height: 0;
     }
     .layer-desktop, .corner { display: none; }
 
@@ -186,35 +212,30 @@ const contentsUrl = pageUrl('contents');
       display: block;
       position: absolute;
       z-index: 0;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
-      height: 45vh;
+      height: 100%;
     }
     /* Band ornaments, scaled down; crowns at the band's top and bottom */
     .orn { z-index: 1; }
-    .crown { width: 41cqw; }
-    .crown-1 { left: 9cqw; top: -1.5cqw; }
-    .crown-2 { left: 49.2cqw; top: -1.5cqw; }
-    .crown-3 { left: 9cqw; top: calc(45vh - 36cqw); bottom: auto; }
-    .crown-4 { left: 49.2cqw; top: calc(45vh - 36cqw); bottom: auto; }
+    .crown { width: min(41cqw, 30cqh); }
+    .crown-1 { left: auto; right: 49.6%; top: -1.5cqw; }
+    .crown-2 { left: 49.6%; top: -1.5cqw; }
+    .crown-3 { left: auto; right: 49.6%; bottom: 9cqw; }
+    .crown-4 { left: 49.6%; bottom: 9cqw; }
     .bloom {
       left: 50%;
-      top: calc((45vh - 6cqw) / 2);
-      width: 58cqw;
-      transform: translate(-50%, -50%) rotate(-64deg);
+      top: calc(50% - 6cqw);
+      width: min(58cqw, 55cqh);
     }
 
     .text {
       position: relative;
       z-index: 2;
-      right: auto;
-      top: auto;
-      bottom: auto;
+      inset: auto;
+      flex: none;
       width: 100%;
-      flex: 1;
-      margin-top: 45vh;
-      padding: 8cqw 7cqw 14cqw;
+      padding: 5cqw 7cqw max(7cqw, env(safe-area-inset-bottom));
       align-items: center;
       justify-content: flex-start;
       text-align: center;
@@ -239,10 +260,10 @@ const contentsUrl = pageUrl('contents');
       pointer-events: none;
     }
     .name, .desc, .pill { position: relative; }
-    .name { font-size: 18vw; }
-    .desc { margin-top: 6vw; font-size: 16px; max-width: none; }
+    .name { font-size: min(18cqw, 8.5cqh); line-height: 1.1; padding-bottom: .5em; }
+    .desc { margin-top: min(4cqw, 2cqh); font-size: min(16px, 2.2cqh); max-width: 34em; }
     .pill {
-      margin-top: 8vw;
+      margin-top: min(6cqw, 3cqh);
       width: 100%;
       max-width: 320px;
       justify-content: center;
