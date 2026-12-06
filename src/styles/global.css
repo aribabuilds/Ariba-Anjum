@@ -1,10 +1,18 @@
+@font-face {
+  font-family: "Armelie";
+  src: url("/fonts/Armelie-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --primary:     #E8DDCF; /* Warm Beige */
   --secondary-1: #7A1F2D; /* Maroon */
   --secondary-2: #5B3F2F; /* Wood Brown */
   --accent:      #556B2F; /* Olive Green */
 
-  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-heading: "Armelie", "Cormorant Garamond", serif;
   --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
@@ -38,7 +46,9 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  font-weight: 300;
+  font-weight: normal;
+  font-style: normal;
+  font-synthesis: none;
 }
 
 header {
@@ -47,7 +57,8 @@ header {
 
 .site-name {
   margin: 0;
-  font-size: 1.75rem;
+  color: var(--secondary-2);
+  font-size: 2rem;
   line-height: 1.2;
 }
 
@@ -64,7 +75,7 @@ main {
   }
 
   .site-name {
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
 }
 
