@@ -1,0 +1,43 @@
+---
+import Vintage from '../layouts/Vintage.astro';
+import Ring from '../components/Ring.astro';
+
+// Topics per subject; `done: true` shows a tick and counts toward the ring.
+const subjects = [
+  {
+    title: 'Signals and Systems',
+    topics: [{ title: 'Introduction to Signals', done: true }],
+  },
+];
+---
+
+<Vintage title="Studies · Ariba Anjum" heading="Studies">
+  {subjects.map((subject) => {
+    const done = subject.topics.filter((t) => t.done).length;
+    return (
+      <section class="v-section">
+        <div>
+          <h2>{subject.title}</h2>
+          <ul class="v-topics">
+            {subject.topics.map((topic) => (
+              <li>
+                {topic.done ? (
+                  <svg class="v-tick" viewBox="0 0 24 24" role="img" aria-label="Done">
+                    <circle cx="12" cy="12" r="10.5" />
+                    <path d="M7 12.5l3.2 3.2L17 9" />
+                  </svg>
+                ) : (
+                  <svg class="v-tick" viewBox="0 0 24 24" role="img" aria-label="Not done yet">
+                    <circle cx="12" cy="12" r="10.5" />
+                  </svg>
+                )}
+                <span>{topic.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Ring done={done} total={subject.topics.length} label={subject.topics.length === 1 ? 'topic done' : 'topics done'} />
+      </section>
+    );
+  })}
+</Vintage>

@@ -1,0 +1,16 @@
+---
+import Vintage from '../layouts/Vintage.astro';
+import Ring from '../components/Ring.astro';
+
+// Placeholder counts until Ariba gives the real numbers.
+const jobApplications = { done: 0, total: 0 };
+---
+
+<Vintage title="Business Analysis · Ariba Anjum" heading="Business Analysis">
+  <section class="v-section">
+    <div>
+      <h2>Job Applications</h2>
+    </div>
+    <Ring done={jobApplications.done} total={jobApplications.total} label="applications" />
+  </section>
+</Vintage>

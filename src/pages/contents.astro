@@ -1,24 +1,31 @@
 ---
-import Base from '../layouts/Base.astro';
+import Vintage from '../layouts/Vintage.astro';
 import { chapters, pageUrl } from '../data/chapters';
+import { sections } from '../data/sections';
+
+const heart =
+  'M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.7 1.1 4.8 2.8C13.1 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z';
+const entries = [
+  ...sections.map((s) => ({ href: pageUrl(s.slug), title: s.title })),
+  ...chapters.map((c) => ({ href: pageUrl(c.slug), title: c.title })),
+];
 ---
 
-<Base title="Ariba Anjum">
-  <p>I'm Ariba, a business analyst who knows how to build automations too. In fact, I have built some with good results. I love this work and I love doing business analysis. So I combine these two to get ready a product that stands out for its uniqueness, user experience, intended value generated, and it's also loved by users.</p>
+<Vintage title="Contents · Ariba Anjum" heading="Contents" back={false}>
+  <div class="v-contents">
+    <p class="v-blurb">I'm Ariba, a business analyst who knows how to build automations too. In fact, I have built some with good results. I love this work and I love doing business analysis. So I combine these two to get ready a product that stands out for its uniqueness, user experience, intended value generated, and it's also loved by users.</p>
 
-  <nav class="contents" aria-labelledby="contents-heading">
-    <h1 id="contents-heading">Contents</h1>
-    <ol>
-      {chapters.map((chapter) => (
-        <li>
-          <a href={pageUrl(chapter.slug)}>
-            <svg class="contents-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.7 1.1 4.8 2.8C13.1 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z" />
-            </svg>
-            <span class="contents-title">{chapter.title}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </nav>
-</Base>
+    <nav aria-label="Contents">
+      <ol class="v-toc">
+        {entries.map((entry) => (
+          <li>
+            <a href={entry.href}>
+              <svg class="v-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={heart} /></svg>
+              <span class="v-toc-title">{entry.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</Vintage>
