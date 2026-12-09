@@ -1,57 +1,32 @@
 ---
 import Vintage from '../layouts/Vintage.astro';
 import Ring from '../components/Ring.astro';
-import { subjects, progressOf, subjectProgress, overallProgress } from '../data/studies';
+import { pageUrl } from '../data/chapters';
+import { subjects, overallProgress, topicsLabel } from '../data/studies';
 
 const overall = overallProgress();
-const topicsLabel = (n: number) => (n === 1 ? 'topic done' : 'topics done');
+const heart =
+  'M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.7 1.1 4.8 2.8C13.1 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z';
 ---
 
 <Vintage title="Studies · Ariba Anjum" heading="Studies">
-  <section class="v-overall" aria-label="All studies">
-    <Ring done={overall.done} total={overall.total} label={topicsLabel(overall.total)} size="lg" />
-    <p class="v-overall-caption">All subjects</p>
-  </section>
+  <div class="v-contents v-studies">
+    <section class="v-overall" aria-label="All studies">
+      <Ring done={overall.done} total={overall.total} label={topicsLabel(overall.total)} size="lg" />
+      <p class="v-overall-caption">All subjects</p>
+    </section>
 
-  {subjects.map((subject) => {
-    const progress = subjectProgress(subject);
-    return (
-      <section class="v-section v-subject">
-        <div>
-          <h2>{subject.title}</h2>
-          {subject.subtitle && <p class="v-subtitle">{subject.subtitle}</p>}
-
-          {subject.subsections.map((sub) => {
-            const subProgress = progressOf(sub.topics);
-            return (
-              <div class="v-subsection">
-                <div class="v-subsection-head">
-                  <h3>{sub.title}</h3>
-                  <Ring done={subProgress.done} total={subProgress.total} label={topicsLabel(subProgress.total)} size="sm" />
-                </div>
-                <ul class="v-topics">
-                  {sub.topics.map((topic) => (
-                    <li>
-                      {topic.done ? (
-                        <svg class="v-tick" viewBox="0 0 24 24" role="img" aria-label="Done">
-                          <circle cx="12" cy="12" r="10.5" />
-                          <path d="M7 12.5l3.2 3.2L17 9" />
-                        </svg>
-                      ) : (
-                        <svg class="v-tick" viewBox="0 0 24 24" role="img" aria-label="Not done yet">
-                          <circle cx="12" cy="12" r="10.5" />
-                        </svg>
-                      )}
-                      <span>{topic.title}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-        <Ring done={progress.done} total={progress.total} label={topicsLabel(progress.total)} />
-      </section>
-    );
-  })}
+    <nav aria-label="Subjects">
+      <ol class="v-toc">
+        {subjects.map((subject) => (
+          <li>
+            <a href={pageUrl(`studies/${subject.slug}`)}>
+              <svg class="v-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={heart} /></svg>
+              <span class="v-toc-title">{subject.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
 </Vintage>

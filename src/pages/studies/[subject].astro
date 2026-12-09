@@ -1,0 +1,60 @@
+---
+import Vintage from '../../layouts/Vintage.astro';
+import Ring from '../../components/Ring.astro';
+import { pageUrl } from '../../data/chapters';
+import { subjects, progressOf, subjectProgress, topicsLabel, type Subject } from '../../data/studies';
+
+export function getStaticPaths() {
+  return subjects.map((subject) => ({ params: { subject: subject.slug }, props: { subject } }));
+}
+
+interface Props {
+  subject: Subject;
+}
+
+const { subject } = Astro.props;
+const progress = subjectProgress(subject);
+---
+
+<Vintage
+  title={`${subject.title} · Ariba Anjum`}
+  heading={subject.title}
+  backHref={pageUrl('studies')}
+  backLabel="Back to studies"
+>
+  <section class="v-overall" aria-label={`${subject.title} progress`}>
+    <Ring done={progress.done} total={progress.total} label={topicsLabel(progress.total)} size="lg" />
+  </section>
+
+  {subject.subsections.map((sub) => {
+    const subProgress = progressOf(sub.topics);
+    return (
+      <section class="v-subsection">
+        <div class="v-subsection-head">
+          <h2>{sub.title}</h2>
+          <Ring done={subProgress.done} total={subProgress.total} label={topicsLabel(subProgress.total)} size="sm" />
+        </div>
+        <ol class="v-topics">
+          {sub.topics.map((topic) => (
+            <li class={topic.done ? 'is-done' : undefined}>
+              {topic.done ? (
+                <svg class="v-tick" viewBox="0 0 24 24" role="img" aria-label="Done">
+                  <circle cx="12" cy="12" r="10.5" />
+                  <path d="M7 12.5l3.2 3.2L17 9" />
+                </svg>
+              ) : (
+                <svg class="v-tick" viewBox="0 0 24 24" role="img" aria-label="Not done yet">
+                  <circle cx="12" cy="12" r="10.5" />
+                </svg>
+              )}
+              <span class="v-topic-text">
+                <span class="v-topic-title">{topic.title}</span>
+                {topic.note && <span class="v-topic-note">{topic.note}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  })}
+</Vintage>

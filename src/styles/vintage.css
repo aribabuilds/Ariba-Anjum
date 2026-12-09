@@ -239,15 +239,23 @@ a:focus-visible {
   display: block;
   width: 100%;
 }
+/* Thin outlined rings: hairline track, slim olive arc, dotted inner circle */
 .ring-track {
   fill: none;
-  stroke: color-mix(in srgb, var(--rose) 70%, var(--paper));
-  stroke-width: 10;
+  stroke: color-mix(in srgb, var(--rose) 85%, var(--wood));
+  stroke-width: 1.25;
+}
+.ring-dots {
+  fill: none;
+  stroke: color-mix(in srgb, var(--rose) 80%, var(--wood));
+  stroke-width: 1.25;
+  stroke-dasharray: 0.1 5;
+  stroke-linecap: round;
 }
 .ring-fill {
   fill: none;
   stroke: var(--olive);
-  stroke-width: 10;
+  stroke-width: 3.5;
   stroke-linecap: round;
 }
 .ring figcaption {
@@ -261,7 +269,8 @@ a:focus-visible {
   line-height: 1.1;
 }
 .ring-count {
-  font-size: 2rem;
+  font-weight: 400;
+  font-size: 1.9rem;
   color: var(--wood);
 }
 .ring-total {
@@ -305,6 +314,7 @@ a:focus-visible {
   align-items: center;
   gap: 0.75rem;
 }
+.v-subsection h2,
 .v-subsection h3 {
   margin: 0;
   font-size: 0.85rem;
@@ -313,13 +323,32 @@ a:focus-visible {
   text-transform: uppercase;
   color: var(--wood);
 }
-.v-subsection .v-topics { margin-top: 0.4rem; }
+.v-subsection .v-topics { margin-top: 0.6rem; }
+.v-topics li { align-items: flex-start; }
+.v-topics .v-tick { margin-top: 0.2rem; }
+.v-topic-text { display: flex; flex-direction: column; line-height: 1.4; }
+.v-topic-note {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: color-mix(in srgb, var(--wood) 70%, var(--paper));
+}
+.v-topics li.is-done .v-topic-title { color: var(--olive); }
+
+/* Studies landing: overall ring beside the subject list */
+.v-studies .v-overall {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
 .ring.ring-lg { width: 190px; justify-self: start; }
 .ring.ring-lg .ring-count { font-size: 2.6rem; }
 .ring.ring-sm { width: 46px; flex: none; }
-.ring.ring-sm .ring-track,
-.ring.ring-sm .ring-fill { stroke-width: 12; }
+.ring.ring-sm .ring-track { stroke-width: 3; }
+.ring.ring-sm .ring-fill { stroke-width: 7; }
+.ring.ring-sm .ring-dots { display: none; }
 .ring.ring-sm .ring-count { font-size: 0.8rem; }
 .ring.ring-sm .ring-total { font-size: 0.65rem; }
 
