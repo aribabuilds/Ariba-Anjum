@@ -1,0 +1,53 @@
+---
+import '@fontsource/jost/latin-400.css';
+import '@fontsource/jost/latin-400-italic.css';
+import '../styles/cover-fonts.css';
+import '../styles/vintage.css';
+import cream from '../assets/cover/baroque-cream.svg';
+import color from '../assets/cover/baroque-color.svg';
+import { pageUrl } from '../data/chapters';
+import { tornEdges } from '../data/sections';
+
+interface Props {
+  /** Browser tab title */
+  title: string;
+  /** Text on the maroon title strip */
+  heading: string;
+  /** Show the "Back to contents" tag (all pages except contents itself) */
+  back?: boolean;
+}
+
+const { title, heading, back = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body class="vintage">
+    <main class="v-page">
+      <p class="v-name">AribaAnjum</p>
+
+      <div class="v-stack">
+        <div class="v-backing" style={`clip-path: ${tornEdges(7)}`} aria-hidden="true"></div>
+        <div class="v-sheet-shadow">
+          <article class="v-sheet" style={`clip-path: ${tornEdges(3)}`}>
+            <h1 class="v-label" style={`clip-path: ${tornEdges(11, 'lr', 7, 18)}`}>{heading}</h1>
+            <slot />
+            {back && (
+              <a class="v-back" href={pageUrl('contents')} style={`clip-path: ${tornEdges(5, 'lr', 5, 10)}`}>
+                ← Back to contents
+              </a>
+            )}
+          </article>
+        </div>
+        <img class="v-orn v-crown v-crown-l" src={cream.src} alt="" />
+        <img class="v-orn v-crown v-crown-r" src={cream.src} alt="" />
+        <img class="v-orn v-bloom" src={color.src} alt="" />
+      </div>
+    </main>
+  </body>
+</html>
