@@ -30,7 +30,7 @@ export const subjects: Subject[] = [
         topics: [
           { title: 'What is a signal?', note: 'Neso 1, 2', done: true },
           { title: 'Time shifting', note: 'Neso 7 (opt. 8)', done: false },
-          { title: 'Time scaling', note: 'Neso 5 (opt. 6)', done: false },
+          { title: 'Time scaling', note: 'Neso 5 (opt. 6)', done: true },
           { title: 'Time reversal', note: 'Neso 9', done: false },
           { title: 'Combined: x(−2t + 4)', note: 'Neso 10, 11 (opt. 12, 13)', done: false },
           { title: 'Even and odd signals', note: 'Neso 14, 15 (opt. 17)', done: false },
